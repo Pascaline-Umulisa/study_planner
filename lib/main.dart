@@ -27,6 +27,34 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('My Study Planner'),
       ),
+      // STATIC: heading
+      body: Column(
+        children: [
+          const Text(
+            'My Study Goals',
+            style: TextStyle(fontSize: 24),
+          ),
+          // STATIC: goal cards
+          const Card(
+            child: ListTile(
+              title: Text('Mathematics'),
+              subtitle: Text('3 hours'),
+            ),
+          ),
+          const Card(
+            child: ListTile(
+              title: Text('Programming'),
+              subtitle: Text('5 hours'),
+            ),
+          ),
+          const Card(
+            child: ListTile(
+              title: Text('English'),
+              subtitle: Text('2 hours'),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
