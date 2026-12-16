@@ -24,6 +24,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // STATIC: app bar
       appBar: AppBar(
         title: const Text('My Study Planner'),
       ),
@@ -54,6 +55,11 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+      // STATIC: floating button
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: const Icon(Icons.add),
       ),
     );
   }
