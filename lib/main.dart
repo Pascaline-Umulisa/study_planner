@@ -4,7 +4,7 @@ void main() {
   runApp(const MyApp());
 }
 
-// STATIC: the main app
+// STATIC: the home screen first
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -14,28 +14,29 @@ class MyApp extends StatelessWidget {
       title: 'My Study Planner',
       home: const HomeScreen(),
     );
- }
+  }
 }
 
-// STATIC: the home screen
+// STATIC: the page where the student sees their study goals
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // STATIC: app bar
+      // STATIC: heading for showing the title of the app
       appBar: AppBar(
         title: const Text('My Study Planner'),
       ),
-      // STATIC: heading
+      // STATIC: main page for content(showing goals)
       body: Column(
         children: [
+          // STATIC: heading above the list of goals
           const Text(
             'My Study Goals',
             style: TextStyle(fontSize: 24),
           ),
-          // STATIC: goal cards
+          // STATIC: display the study goals in a list
           const Card(
             child: ListTile(
               title: Text('Mathematics'),
@@ -56,7 +57,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      // STATIC: floating button
+      // STATIC: add button
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
         child: const Icon(Icons.add),
