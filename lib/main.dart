@@ -53,6 +53,26 @@ class HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  // LOGIC: add all hours of all goals
+  int get totalHours {
+    return goals.fold(0, (sum, goal) {
+      int hours = goal['hours'];
+      return sum + hours;
+    });
+  }
+
+  // LOGIC: count the goals that are done
+  int get completedGoals {
+    return goals.where((goal) {
+      return goal['done'] == true;
+    }).length;
+  }
+
+  // LOGI: count the goals that are not done
+  int get remainingGoals {
+    return goals.length - completedGoals;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,10 +83,27 @@ class HomeScreenState extends State<HomeScreen> {
       // STATIC: main page for content(showing goals)
       body: Column(
         children: [
+          // STATIC: summary showing 3 card with total hours, completed goals and not completed goals
+          Row(
+            children: [
+              Expanded(
+                child: SummaryCard(title: 'Total hours', value: '$totalHours'),
+              ),
+              Expanded(
+                child: SummaryCard(title: 'Completed', value: '$completedGoals'),
+              ),
+              Expanded(
+                child: SummaryCard(title: 'Remaining', value: '$remainingGoals'),
+              ),
+            ],
+          ),
           // STATIC: heading above the list of goals
           const Text(
             'My Study Goals', style: TextStyle(fontSize: 24),
           ),
+          // STATIC: message shown when there are no goals
+          if (goals.isEmpty)
+            const Text('No goals to display. Start by adding your first goal'),
           // CONNECTION: the list shows the goals data
           Expanded(
             child: ListView.builder(
@@ -108,6 +145,29 @@ class HomeScreenState extends State<HomeScreen> {
           addGoal();
         },
         child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+
+// STATIC: Card that displays summary with a number and a label
+class SummaryCard extends StatelessWidget {
+  final String title;
+  final String value;
+
+  const SummaryCard({super.key, required this.title, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          children: [
+            Text(value, style: const TextStyle(fontSize: 20)),
+            Text(title),
+          ],
+        ),
       ),
     );
   }
