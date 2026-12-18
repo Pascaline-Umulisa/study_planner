@@ -46,11 +46,20 @@ class HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  // LOGIC: add a goal to the list
-  void addGoal() {
-    setState(() {
-      goals.add({'subject': 'New subject', 'hours': 1, 'done': false});
-    });
+  // LOGIC: open the add goal page and save the goal it sends back
+  void addGoal() async {
+    Map? newGoal = await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) {
+        return const AddGoalScreen();
+      }),
+    );
+
+    if (newGoal != null) {
+      setState(() {
+        goals.add(newGoal);
+      });
+    }
   }
 
   // LOGIC: add all hours of all goals
@@ -168,6 +177,89 @@ class SummaryCard extends StatelessWidget {
             Text(title),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// STATIC: the page where the student types a new goal
+class AddGoalScreen extends StatefulWidget {
+  const AddGoalScreen({super.key});
+
+  @override
+  State<AddGoalScreen> createState() {
+    return AddGoalScreenState();
+  }
+}
+
+class AddGoalScreenState extends State<AddGoalScreen> {
+  // LOGIC: hold the text the student types
+  TextEditingController subjectController = TextEditingController();
+  TextEditingController hoursController = TextEditingController();
+
+  // LOGIC: error message shown when the input is wrong
+  String errorMessage = '';
+
+  // LOGIC: Clear controllers when the page is closed
+  @override
+  void dispose() {
+    subjectController.dispose();
+    hoursController.dispose();
+    super.dispose();
+  }
+
+  // LOGIC: make a goal from what was typed and send it back to the first page
+  void saveGoal() {
+    String subject = subjectController.text;
+    int? hours = int.tryParse(hoursController.text);
+
+    if (subject.isEmpty) {
+      setState(() {
+        errorMessage = 'Please enter a subject';
+      });
+      return;
+    }
+
+    if (hours == null || hours <= 0) {
+      setState(() {
+        errorMessage = 'Hours must be number greater than 0';
+      });
+      return;
+    }
+
+    Map goal = {'subject': subject, 'hours': hours, 'done': false};
+    Navigator.pop(context, goal);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      // STATIC: top bar showing the page name
+      appBar: AppBar(
+        title: const Text('Add Goal'),
+      ),
+      // STATIC: boxes where the student types the subject and the hours
+      body: Column(
+        children: [
+          TextField(
+            controller: subjectController,
+            decoration: const InputDecoration(labelText: 'Subject'),
+          ),
+          TextField(
+            controller: hoursController,
+            decoration: const InputDecoration(labelText: 'Hours'),
+          ),
+          Text(
+            errorMessage,
+            style: const TextStyle(color: Colors.red),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              saveGoal();
+            },
+            child: const Text('Save'),
+          ),
+        ],
       ),
     );
   }
