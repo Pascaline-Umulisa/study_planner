@@ -1,3 +1,8 @@
+Group Members:
+- 27971/2024
+- 18250/2021
+- 27876/2024
+
 # study_planner
 
 A new Flutter project.
