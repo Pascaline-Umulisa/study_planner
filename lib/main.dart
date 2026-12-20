@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'database_helper.dart';
 
-void main() {
+// LOGIC: open the database first, then start the app
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initDatabase();
   runApp(const MyApp());
 }
 
