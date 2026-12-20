@@ -33,21 +33,41 @@ class HomeScreen extends StatefulWidget {
 
 class HomeScreenState extends State<HomeScreen> {
   // LOGIC: list of study goals
-  List<Map> goals = [{'subject': 'Mathematics', 'hours': 3, 'done': false},{'subject': 'Programming', 'hours': 5, 'done': false},{'subject': 'English', 'hours': 2, 'done': false},
-  ];
+  List<Map> goals = [];
 
-  // LOGIC: change a goal to done or  not done according to previous state
-  void toggleGoal(int index) {
+  // LOGIC: load the saved goals when the page opens
+  @override
+  void initState() {
+    super.initState();
+    loadGoals();
+  }
+
+  // LOGIC: read the goals from the database and show them
+  void loadGoals() async {
+    List<Map> savedGoals = await getGoals();
     setState(() {
-      goals[index]['done'] = !goals[index]['done'];
+      goals = savedGoals;
     });
   }
 
+  // LOGIC: change a goal to done or  not done according to previous state
+  void toggleGoal(int index) async {
+    setState(() {
+      goals[index]['done'] = !goals[index]['done'];
+    });
+
+    await updateGoal(goals[index]['id'], goals[index]['done']);
+  }
+
   // LOGIC: remove a goal from the list
-  void deleteGoal(int index) {
+  void removeGoal(int index) async {
+    int id = goals[index]['id'];
+
     setState(() {
       goals.removeAt(index);
     });
+
+    await deleteGoal(id);
   }
 
   // LOGIC: open the add goal page and save the goal it sends back
@@ -60,6 +80,9 @@ class HomeScreenState extends State<HomeScreen> {
     );
 
     if (newGoal != null) {
+      int id = await insertGoal(newGoal);
+      newGoal['id'] = id;
+
       setState(() {
         goals.add(newGoal);
       });
@@ -142,7 +165,7 @@ class HomeScreenState extends State<HomeScreen> {
                     trailing: IconButton(
                       icon: const Icon(Icons.delete),
                       onPressed: () {
-                        deleteGoal(index);
+                        removeGoal(index);
                       },
                     ),
                   ),
